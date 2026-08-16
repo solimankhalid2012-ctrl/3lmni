@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   OpenCod History Encyclopedia — design system
+   Deep slate night palette with regal gold accents, cinematic dark mode.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Night slate scale */
+  --color-night-950: #05080f;
+  --color-night-900: #0a0f1c;
+  --color-night-850: #0d1424;
+  --color-night-800: #121a2e;
+  --color-night-700: #1b2741;
+  --color-night-600: #26375a;
+  --color-night-500: #334a7a;
+  --color-night-400: #55689a;
+
+  /* Gold scale */
+  --color-gold-100: #fdf3d3;
+  --color-gold-200: #f8e6a4;
+  --color-gold-300: #f2d470;
+  --color-gold-400: #e6bc4d;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b08d24;
+  --color-gold-700: #8a6d1c;
+
+  /* Typography (Cairo for Arabic, Heebo for Hebrew) */
+  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-cairo: var(--font-cairo);
+  --font-heebo: var(--font-heebo);
+
+  /* Cinematic shadows */
+  --shadow-glow: 0 0 50px -10px rgb(212 175 55 / 0.35);
+  --shadow-card: 0 10px 40px -12px rgb(0 0 0 / 0.6);
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-glow-pulse: glow-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 40px -12px rgb(212 175 55 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 70px -8px rgb(212 175 55 / 0.45);
+  }
+}
+
+/* RTL-aware base styling */
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="he"] body {
+  font-family: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-night-950);
+  color: #e7eaf3;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgb(158 126 22 / 0.09), transparent 60%),
+    radial-gradient(900px 420px at 10% -5%, rgb(38 55 90 / 0.35), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Gold text selection */
+::selection {
+  background: rgb(212 175 55 / 0.3);
+  color: #fdf3d3;
+}
+
+/* Sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-night-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-night-700);
+  border-radius: 8px;
+  border: 2px solid var(--color-night-950);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-600);
+}
+
+/* Glassmorphism helper */
+.glass {
+  background: rgb(13 20 36 / 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(212 175 55 / 0.12);
+}
+
+/* Fine gold hairline divider */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgb(212 175 55 / 0.55), transparent);
+  height: 1px;
+}
+
+/* Text gradient helper */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f2d470 0%, #d4af37 45%, #a8842a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Story content prose spacing */
+.prose-story p + p {
+  margin-top: 1.1em;
+}
+
+.prose-story p {
+  line-height: 2;
+  color: #c8cfe0;
+}
